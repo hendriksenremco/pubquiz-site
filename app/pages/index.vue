@@ -81,6 +81,12 @@ useHead(() => {
                 url: `${site}${shot.src}`,
                 caption: shot.alt
               })),
+              // Wat de app kan, uit dezelfde teksten als op de pagina: de rondes, de AI en de formulieren
+              featureList: [
+                ...c.value.rounds.items.map((item) => `${item.title}: ${item.text}`),
+                c.value.ai.title,
+                ...c.value.print.items.map((item) => `${item.title}: ${item.text}`)
+              ],
               // Gratis, zoals bij de download staat; Google vraagt om offers bij software
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
               ...(config.public.downloadUrl ? { downloadUrl: config.public.downloadUrl } : {}),

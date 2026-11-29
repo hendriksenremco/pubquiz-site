@@ -471,3 +471,30 @@ Pagina's (7 dagen, bezoekers): `/` 69 · `/en` 23 · `/voorwaarden` 12 · `/en/p
 **Verbetering:** `srcset`/`sizes` voor de vijf tegels (de `-sm.webp`-versies bestonden al, ook in het Engels), met per tegel een `sizes` die rekening houdt met `object-fit: cover` (de hoge tegel krijgt een breder beeld). Telefoon (390 px, 2×, en Lighthouse-maat 412 px, 1,75×): alle screenshots samen 71 KB, alleen nog `-sm`-bestanden (tegels waren ~55 KB, nu ~25 KB). Desktop (1440 px, 2×) ongewijzigd: 161 KB, volle beelden. Op 3×-telefoons blijven de volle beelden komen, voor scherpte.
 
 **Volgende ideeën:** Search Console nagaan voor `/en` en vertoningen op "quiznote". Eén Nederlandse hreflang. Vermeldingen op lijstjessites en AlternativeTo (iets voor Remco). Eigen pagina voor "pubquiz maken" wacht op Remco (#100).
+
+---
+
+## 2026-11-29
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 28 november).
+
+| | 24 uur | 7 dagen | 28 nov (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 18 | 173 | 25 / 157 |
+| Pageviews | 18 | 174 | 25 / 158 |
+| Bezoekers via Google | 0 | 0 | 0 / 0 |
+| Bezoekers uit NL (24 u) | 1 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 70 · `/en` 28 · `/en/privacy` 16 · `/privacy` 13 · `/en/voorwaarden` 13 · `/404` 12 · `/voorwaarden` 12 · `/200` 10. Laatste 24 uur: `/en` 5, `/en/privacy` 4, `/` 3, de rest 0–2: nog steeds vooral crawlers; voor het eerst één bezoeker uit Nederland.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten): quiznote.app staat nog nergens in de webzoektool. "QuizNote"/"QuizNote app": GitHub (BrainyPad, Evavic44), devpost, QuizNotes AI, Quiz Notes-nieuwsbrief, Obsidian-plug-in. "pubquiz app mac": App Store-quizspellen, SourceForge. "pubquiz maken": id.nl (PowerPoint), AhaSlides, PMT/Amnesty-handleidingen, Canva. "pubquiz software": GitHub, Pub Quiz GO, Quizado, lijstjessites (zipdo, wifitalents, gitnux, worldmetrics), Kwizzbit, AlternativeTo (QuizWitz). "quiz night software mac": Games Night, QuizControl, Quizado, Quiz Scribe, MyGameShow.
+
+**PageSpeed Insights:** overgeslagen (geen WebFetch; lokale Lighthouse werd in deze run geweigerd). Sinds 28 november niets aan het laden veranderd.
+
+**Technische check** (`pnpm generate`): titel, description, canonical, hreflang, Open Graph, één h1 met h2/h3 in volgorde, alt-teksten, robots.txt en sitemap in orde. Live nagelopen: `/en/` → `/en`, `/index.html` → `/`, www, http en quiznote.nl geven 301 naar de juiste URL; een onbekende pagina geeft 404; `/200` en `/404` hebben `X-Robots-Tag: noindex`. De SoftwareApplication beschreef niet wat de app kan.
+
+**Verbetering:** `featureList` in de SoftwareApplication (beide talen), opgebouwd uit dezelfde teksten als op de pagina: de vier rondesoorten, de AI en de drie formulieren. Geen nieuwe beweringen, en het blijft vanzelf gelijk met de site.
+
+**Let op:** `pnpm install` met pnpm 10 weigert de lockfile (versie 6.0); deze run gebruikte `npx pnpm@8`.
+
+**Volgende ideeën:** Search Console nagaan voor `/en` en vertoningen op "quiznote". Eén Nederlandse hreflang. Vermeldingen op lijstjessites en AlternativeTo (iets voor Remco). Eigen pagina voor "pubquiz maken" wacht op Remco (#100). Met #384 (Pro) moet `offers` later meer dan prijs 0 worden.
