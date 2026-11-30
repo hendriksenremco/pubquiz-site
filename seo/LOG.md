@@ -498,3 +498,28 @@ Pagina's (7 dagen, bezoekers): `/` 70 · `/en` 28 · `/en/privacy` 16 · `/priva
 **Let op:** `pnpm install` met pnpm 10 weigert de lockfile (versie 6.0); deze run gebruikte `npx pnpm@8`.
 
 **Volgende ideeën:** Search Console nagaan voor `/en` en vertoningen op "quiznote". Eén Nederlandse hreflang. Vermeldingen op lijstjessites en AlternativeTo (iets voor Remco). Eigen pagina voor "pubquiz maken" wacht op Remco (#100). Met #384 (Pro) moet `offers` later meer dan prijs 0 worden.
+
+---
+
+## 2026-11-30
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 29 november).
+
+| | 24 uur | 7 dagen | 29 nov (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 23 | 130 | 18 / 173 |
+| Pageviews | 23 | 130 | 18 / 174 |
+| Bezoekers via Google | 1 | 1 | 0 / 0 |
+| Bezoekers uit NL (24 u) | 1 | | 1 |
+
+**Eerste bezoeker via Google:** 29 november 12:52 UTC, uit Nederland, op `/` (verwijzer www.google.com, zoekterm onbekend). Pagina's (7 dagen, bezoekers): `/` 41 · `/en` 23 · `/404` 12 · `/200` 12 · `/en/privacy` 12 · `/privacy` 11 · `/voorwaarden` 10 · `/en/voorwaarden` 9. Het 7-dagengetal zakt verder omdat de crawlers minder komen.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten): quiznote.app staat nog nergens in de webzoektool. Resultaten vrijwel gelijk aan 29 november (GitHub-projecten en QuizNotes AI op "QuizNote"; App Store-spellen op "pubquiz app mac"; id.nl, AhaSlides en handleidingen op "pubquiz maken"; lijstjessites, Kwizzbit en Quizado op "pubquiz software"; Games Night, QuizControl, Quiz Scribe op "quiz night software mac").
+
+**PageSpeed Insights:** overgeslagen (geen WebFetch in deze run). Niets aan het laden veranderd sinds 27 november.
+
+**Technische check** (`pnpm generate`): titel, description, canonical, Open Graph, gestructureerde gegevens (met featureList), één h1, alt-teksten, robots.txt en sitemap in orde op alle zes pagina's. Wel: elke pagina had twee Nederlandse hreflang-verwijzingen (`nl` en `nl-NL`) naar dezelfde URL, in de HTML en in de sitemap.
+
+**Verbetering:** alleen nog `hreflang="nl"` (geldt voor alle Nederlandstaligen, ook in Vlaanderen), in de HTML (filter in `layouts/default.vue`) en in `public/sitemap.xml`. `lang="nl-NL"` en `og:locale` `nl_NL` blijven. Klein, maar het staat al dagen op de lijst en HTML en sitemap zeggen nu precies hetzelfde.
+
+**Volgende ideeën:** Search Console nagaan voor `/en` en vertoningen op "quiznote" (welke zoekterm bracht de eerste Google-bezoeker?). Vermeldingen op lijstjessites en AlternativeTo (iets voor Remco). Eigen pagina voor "pubquiz maken" wacht op Remco (#100). Met #384 (Pro) moet `offers` later meer dan prijs 0 worden. Geen open site-issue dat zonder Remco kan (#54 eerst-vragen, #55 en #100 vraag, #56 wacht op PostHog in de app en raakt de privacyverklaring).

@@ -10,11 +10,20 @@ const c = useSiteContent()
 const i18nHead = useLocaleHead()
 // og:locale moet taal_LAND zijn; het Engels heet in i18n alleen 'en' (zo blijft hreflang voor alle Engelstaligen).
 const ogLocale = (value: string | number) => (value === 'en' ? 'en_GB' : value)
+// i18n zet naast hreflang="nl" ook "nl-NL", met dezelfde URL. Eén Nederlandse verwijzing is genoeg (en geldt ook voor Vlaanderen); gelijk aan sitemap.xml.
+const isDuplicateDutch = (l: object) => 'hreflang' in l && l.hreflang === 'nl-NL'
 useHead(() => ({
   htmlAttrs: { lang: i18nHead.value.htmlAttrs.lang },
   link: [
-    { key: 'heading-font', rel: 'preload', as: 'font', type: 'font/woff2', href: headingFont, crossorigin: '' },
-    ...(i18nHead.value.link ?? [])
+    {
+      key: 'heading-font',
+      rel: 'preload',
+      as: 'font',
+      type: 'font/woff2',
+      href: headingFont,
+      crossorigin: ''
+    },
+    ...(i18nHead.value.link ?? []).filter((l) => !isDuplicateDutch(l))
   ],
   meta: (i18nHead.value.meta ?? []).map((m) =>
     String(m.property ?? '').startsWith('og:locale') ? { ...m, content: ogLocale(m.content) } : m
