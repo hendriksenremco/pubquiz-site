@@ -523,3 +523,28 @@ Pagina's (7 dagen, bezoekers): `/` 70 · `/en` 28 · `/en/privacy` 16 · `/priva
 **Verbetering:** alleen nog `hreflang="nl"` (geldt voor alle Nederlandstaligen, ook in Vlaanderen), in de HTML (filter in `layouts/default.vue`) en in `public/sitemap.xml`. `lang="nl-NL"` en `og:locale` `nl_NL` blijven. Klein, maar het staat al dagen op de lijst en HTML en sitemap zeggen nu precies hetzelfde.
 
 **Volgende ideeën:** Search Console nagaan voor `/en` en vertoningen op "quiznote" (welke zoekterm bracht de eerste Google-bezoeker?). Vermeldingen op lijstjessites en AlternativeTo (iets voor Remco). Eigen pagina voor "pubquiz maken" wacht op Remco (#100). Met #384 (Pro) moet `offers` later meer dan prijs 0 worden. Geen open site-issue dat zonder Remco kan (#54 eerst-vragen, #55 en #100 vraag, #56 wacht op PostHog in de app en raakt de privacyverklaring).
+
+---
+
+## 2026-12-01
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 30 november).
+
+| | 24 uur | 7 dagen | 30 nov (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 6 | 134 | 23 / 130 |
+| Pageviews | 6 | 134 | 23 / 130 |
+| Bezoekers via Google | 0 | 1 | 1 / 1 |
+| Bezoekers uit NL (24 u) | 0 | | 1 |
+
+Pagina's (7 dagen, bezoekers): `/` 39 · `/en` 24 · `/200` 13 · `/404` 12 · `/privacy` 12 · `/en/privacy` 12 · `/en/voorwaarden` 11 · `/voorwaarden` 11. Laatste 24 uur: `/en/voorwaarden` 2, `/en`, `/privacy`, `/voorwaarden`, `/200` elk 1, `/` 0. Rustigste dag tot nu toe; de Google-bezoeker van 29 november is nog de enige.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten): quiznote.app staat nog nergens in de webzoektool. "QuizNote"/"QuizNote app": GitHub (BrainyPad, Evavic44), devpost, QuizNotes AI, Obsidian-plug-in. "pubquiz app mac": App Store-quizspellen, SourceForge. "pubquiz maken": id.nl (PowerPoint), AhaSlides, PMT/Amnesty-handleidingen, Canva. "pubquiz software": GitHub, Pub Quiz GO, Quizado, lijstjessites, Kwizzbit, AlternativeTo (QuizWitz). "quiz night software mac": Games Night, QuizControl, Quizado, Quiz Scribe, MyGameShow.
+
+**PageSpeed Insights:** overgeslagen (geen WebFetch in deze run). Niets aan het laden veranderd.
+
+**Technische check** (`pnpm generate`): titel, description, canonical, hreflang (alleen nog `nl`, `en`, `x-default` in de head), Open Graph, gestructureerde gegevens, één h1, alt-teksten, interne links, robots.txt en sitemap in orde op alle zes pagina's. De deelafbeelding had geen beschrijving en geen type.
+
+**Verbetering:** `og:image:alt` en `twitter:image:alt` ("Het logo van QuizNote" / "The QuizNote logo") en `og:image:type` op alle pagina's. Klein: helpt schermlezers op sociale media en maakt de Open Graph compleet; geen nieuwe beweringen.
+
+**Volgende ideeën:** Search Console nagaan voor `/en` en vertoningen op "quiznote" (welke zoekterm bracht de Google-bezoeker?). Vermeldingen op lijstjessites en AlternativeTo (iets voor Remco). Eigen pagina voor "pubquiz maken" wacht op Remco (#100). Met #384 (Pro) moet `offers` later meer dan prijs 0 worden. Geen open site-issue dat zonder Remco kan (#54 eerst-vragen, #55 en #100 vraag, #56 wacht op PostHog in de app en raakt de privacyverklaring).

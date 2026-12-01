@@ -14,6 +14,9 @@ function tileSrcset(src: string, width: number) {
 const TILE_SIZES = '(max-width: 760px) 300px, (max-width: 1250px) 50vw, 600px'
 const TILE_SIZES_TALL = '(max-width: 760px) 300px, (max-width: 1250px) 80vw, 1000px'
 
+// Beschrijving van de deelafbeelding (het logo), voor schermlezers in sociale media.
+const ogImageAlt = computed(() => (locale.value === 'en' ? 'The QuizNote logo' : 'Het logo van QuizNote'))
+
 useSeoMeta({
   title: () => c.value.meta.title,
   description: () => c.value.meta.description,
@@ -24,7 +27,10 @@ useSeoMeta({
   ogImage: `${config.public.siteUrl}/og-image.png`,
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  twitterCard: 'summary_large_image'
+  ogImageType: 'image/png',
+  ogImageAlt: () => ogImageAlt.value,
+  twitterCard: 'summary_large_image',
+  twitterImageAlt: () => ogImageAlt.value
 })
 
 // Gestructureerde gegevens voor Google: wat QuizNote is, en de naam van de site (WebSite),

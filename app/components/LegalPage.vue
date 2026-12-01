@@ -4,8 +4,12 @@ import type { PrivacyContent } from '~/content/privacy'
 // Een tekstpagina zoals de privacyverklaring en de voorwaarden.
 const props = defineProps<{ content: PrivacyContent }>()
 const config = useRuntimeConfig()
+const { locale } = useI18n()
 
 // Ook hier Open Graph, zodat een gedeelde link een titel en de deelafbeelding krijgt.
+// Beschrijving van de deelafbeelding (het logo), voor schermlezers in sociale media.
+const ogImageAlt = computed(() => (locale.value === 'en' ? 'The QuizNote logo' : 'Het logo van QuizNote'))
+
 useSeoMeta({
   title: () => `${props.content.title} · QuizNote`,
   description: () => props.content.description,
@@ -16,7 +20,10 @@ useSeoMeta({
   ogImage: `${config.public.siteUrl}/og-image.png`,
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  twitterCard: 'summary_large_image'
+  ogImageType: 'image/png',
+  ogImageAlt: () => ogImageAlt.value,
+  twitterCard: 'summary_large_image',
+  twitterImageAlt: () => ogImageAlt.value
 })
 </script>
 
