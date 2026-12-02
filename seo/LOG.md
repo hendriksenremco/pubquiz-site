@@ -548,3 +548,28 @@ Pagina's (7 dagen, bezoekers): `/` 39 · `/en` 24 · `/200` 13 · `/404` 12 · `
 **Verbetering:** `og:image:alt` en `twitter:image:alt` ("Het logo van QuizNote" / "The QuizNote logo") en `og:image:type` op alle pagina's. Klein: helpt schermlezers op sociale media en maakt de Open Graph compleet; geen nieuwe beweringen.
 
 **Volgende ideeën:** Search Console nagaan voor `/en` en vertoningen op "quiznote" (welke zoekterm bracht de Google-bezoeker?). Vermeldingen op lijstjessites en AlternativeTo (iets voor Remco). Eigen pagina voor "pubquiz maken" wacht op Remco (#100). Met #384 (Pro) moet `offers` later meer dan prijs 0 worden. Geen open site-issue dat zonder Remco kan (#54 eerst-vragen, #55 en #100 vraag, #56 wacht op PostHog in de app en raakt de privacyverklaring).
+
+---
+
+## 2026-12-02
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 1 december).
+
+| | 24 uur | 7 dagen | 1 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 5 | 116 | 6 / 134 |
+| Pageviews | 5 | 116 | 6 / 134 |
+| Bezoekers via Google | 0 | 1 | 0 / 1 |
+| Bezoekers uit NL (24 u) | 2 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 37 · `/en` 21 · `/voorwaarden` 11 · `/404` 10 · `/200` 10 · `/en/privacy` 10 · `/privacy` 9 · `/en/voorwaarden` 8. Laatste 24 uur: `/` 3, `/en` 2. Het 7-dagengetal zakt verder (minder crawlers); de Google-bezoeker van 29 november is nog de enige.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten): quiznote.app staat nog nergens in de webzoektool. Resultaten gelijk aan 1 december: "QuizNote"/"QuizNote app": GitHub (BrainyPad, Evavic44), devpost, QuizNotes AI, Obsidian-plug-in. "pubquiz app mac": App Store-quizspellen, SourceForge. "pubquiz maken": id.nl (PowerPoint), AhaSlides, Jotform, PMT/Amnesty-handleidingen, Canva. "pubquiz software": GitHub, Pub Quiz GO, Quizado, lijstjessites (ZipDo, Gitnux, WifiTalents), Kwizzbit, AlternativeTo (QuizWitz). "quiz night software mac": Games Night, QuizControl, Quizado, Quiz Scribe, MyGameShow.
+
+**PageSpeed Insights:** overgeslagen (geen WebFetch in deze run). Niets aan het laden veranderd.
+
+**Technische check** (`pnpm generate`): titel, description, canonical, hreflang in de head, Open Graph, gestructureerde gegevens, één h1 met h2/h3 in volgorde, alt-teksten, robots.txt en sitemap in orde op alle zes pagina's. Wel: de taalknoppen in de kop zeiden nog `hreflang="nl-NL"`, terwijl head en sitemap sinds 30 november `nl` zeggen. De descriptions van `/voorwaarden` (45 tekens) en `/en/voorwaarden` (29) zijn kort, maar dat zijn geen pagina's om op gevonden te worden.
+
+**Verbetering:** de taalknoppen (`LangSwitch.vue`) gebruiken nu `hreflang="nl"` / `"en"`, gelijk aan de head en de sitemap. Klein; nu zegt de hele pagina overal hetzelfde over de talen.
+
+**Volgende ideeën:** Search Console nagaan voor `/en` en vertoningen op "quiznote" — zonder indexering in Google helpt verder schaven weinig. Vermeldingen op lijstjessites (ZipDo, Gitnux, WifiTalents) en AlternativeTo (iets voor Remco). Eigen pagina voor "pubquiz maken" wacht op Remco (#100). Geen open site-issue dat zonder Remco kan (#54 eerst-vragen, #55 en #100 vraag, #56 wacht op PostHog in de app en raakt de privacyverklaring).

@@ -11,7 +11,7 @@ const c = useSiteContent()
       :key="l.code"
       :to="switchLocalePath(l.code)"
       :lang="l.language"
-      :hreflang="l.language"
+      :hreflang="l.code"
       :title="l.name"
       :aria-current="l.code === locale ? 'page' : undefined"
     >
