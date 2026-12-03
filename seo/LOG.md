@@ -573,3 +573,30 @@ Pagina's (7 dagen, bezoekers): `/` 37 · `/en` 21 · `/voorwaarden` 11 · `/404`
 **Verbetering:** de taalknoppen (`LangSwitch.vue`) gebruiken nu `hreflang="nl"` / `"en"`, gelijk aan de head en de sitemap. Klein; nu zegt de hele pagina overal hetzelfde over de talen.
 
 **Volgende ideeën:** Search Console nagaan voor `/en` en vertoningen op "quiznote" — zonder indexering in Google helpt verder schaven weinig. Vermeldingen op lijstjessites (ZipDo, Gitnux, WifiTalents) en AlternativeTo (iets voor Remco). Eigen pagina voor "pubquiz maken" wacht op Remco (#100). Geen open site-issue dat zonder Remco kan (#54 eerst-vragen, #55 en #100 vraag, #56 wacht op PostHog in de app en raakt de privacyverklaring).
+
+---
+
+## 2026-12-03
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 2 december).
+
+| | 24 uur | 7 dagen | 2 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 19 | 125 | 5 / 116 |
+| Pageviews | 19 | 125 | 5 / 116 |
+| Bezoekers via Google | 0 | 1 | 0 / 1 |
+| Bezoekers uit NL (24 u) | 0 | | 2 |
+
+Pagina's (7 dagen, bezoekers): `/` 33 · `/en` 24 · `/404` 16 · `/voorwaarden` 15 · `/en/voorwaarden` 10 · `/en/privacy` 10 · `/privacy` 9 · `/200` 8. Laatste 24 uur: `/404` 6, `/` 4, `/voorwaarden` 4, `/en` 3, `/en/voorwaarden` 2. De `/404`-bezoeken zijn een crawler die `/404` direct opvraagt (ook op `quiznote-4c3e8.web.app`, het standaardadres van Firebase; die pagina's hebben een canonical naar quiznote.app). De Google-bezoeker van 29 november is nog de enige.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten): quiznote.app staat nog nergens in de webzoektool. Resultaten gelijk aan 2 december: "QuizNote"/"QuizNote app": GitHub (BrainyPad, Evavic44), devpost, QuizNotes AI, Obsidian-plug-in. "pubquiz app mac": App Store-quizspellen, SourceForge. "pubquiz maken": id.nl, AhaSlides, Jotform, PMT/Amnesty, Canva. "pubquiz software": GitHub, Pub Quiz GO, Quizado, ZipDo/Gitnux/WifiTalents/Worldmetrics, Kwizzbit, AlternativeTo. "quiz night software mac": Games Night, QuizControl, Quizado, Quiz Scribe, MyGameShow.
+
+**PageSpeed Insights:** de API gaf 429 (dagquotum van de gedeelde sleutel op). Niets aan het laden veranderd.
+
+**Technische check** (`pnpm generate`): titel, description, canonical, hreflang, Open Graph, gestructureerde gegevens, één h1, alt-teksten, robots.txt en sitemap in orde op alle zes pagina's. Wel: een onbekende URL gaf de kale foutpagina van Nuxt (witte tekst "404", geen kop, geen weg terug, geen taal). Firebase geeft wel netjes status 404.
+
+**Verbetering:** eigen foutpagina (`app/error.vue`) in de stijl van de site, met kop en footer, "Deze pagina bestaat niet" / "This page doesn't exist", een knop naar de voorpagina in de juiste taal, een titel en `noindex`. Bezoekers via een oude of verkeerde link raken zo niet kwijt.
+
+**Notitie:** de lockfile is v6 (pnpm 8); met pnpm 10 faalt `pnpm install`. Gebruik `npx pnpm@8`.
+
+**Volgende ideeën:** Search Console nagaan voor indexering en `/en` — zonder Google-index helpt verder schaven weinig. Vermeldingen op lijstjessites en AlternativeTo (iets voor Remco). Eigen pagina voor "pubquiz maken" wacht op Remco (#100).

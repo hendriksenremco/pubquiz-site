@@ -64,6 +64,7 @@ export interface SiteContent {
     install: string[]
   }
   footer: { madeBy: string; privacy: string; terms: string; contact: string }
+  notFound: { title: string; text: string; home: string; error: string }
 }
 
 export const site: Record<Locale, SiteContent> = {
@@ -214,6 +215,12 @@ export const site: Record<Locale, SiteContent> = {
         "Sleep QuizNote naar Programma's.",
         'Open de app en begin met de rondleiding op het dashboard.'
       ]
+    },
+    notFound: {
+      title: 'Deze pagina bestaat niet',
+      text: 'Misschien is de link oud of zit er een typfout in.',
+      home: 'Naar de voorpagina',
+      error: 'Er ging iets mis'
     },
     footer: {
       madeBy: 'QuizNote is gemaakt door Remco Hendriksen.',
@@ -370,6 +377,12 @@ export const site: Record<Locale, SiteContent> = {
         'Drag QuizNote to Applications.',
         'Open the app and start with the tour on the dashboard.'
       ]
+    },
+    notFound: {
+      title: "This page doesn't exist",
+      text: 'The link may be old or have a typo.',
+      home: 'Go to the home page',
+      error: 'Something went wrong'
     },
     footer: {
       madeBy: 'QuizNote is made by Remco Hendriksen.',
