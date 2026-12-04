@@ -38,7 +38,6 @@ useSeoMeta({
 useHead(() => {
   const site = config.public.siteUrl
   const pageUrl = locale.value === 'en' ? `${site}/en` : `${site}/`
-  const inLanguage = locale.value === 'en' ? 'en' : 'nl-NL'
   return {
     script: [
       {
@@ -52,7 +51,7 @@ useHead(() => {
               name: 'QuizNote',
               alternateName: 'quiznote.app',
               url: `${site}/`,
-              inLanguage: ['nl-NL', 'en'],
+              inLanguage: ['nl', 'en'],
               publisher: { '@id': `${site}/#organization` }
             },
             {
@@ -79,7 +78,8 @@ useHead(() => {
               softwareVersion: release.version,
               description: c.value.meta.description,
               url: pageUrl,
-              inLanguage,
+              // De app zelf volgt de taal van de Mac: Nederlands of Engels (sinds 0.2.0)
+              inLanguage: ['nl', 'en'],
               image: `${site}/og-image.png`,
               // Screenshots van de app (laptop en beamer), zodat Google weet hoe hij eruitziet
               screenshot: [c.value.hero.laptop, c.value.hero.beamer].map((shot) => ({

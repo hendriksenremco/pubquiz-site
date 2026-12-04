@@ -600,3 +600,28 @@ Pagina's (7 dagen, bezoekers): `/` 33 · `/en` 24 · `/404` 16 · `/voorwaarden`
 **Notitie:** de lockfile is v6 (pnpm 8); met pnpm 10 faalt `pnpm install`. Gebruik `npx pnpm@8`.
 
 **Volgende ideeën:** Search Console nagaan voor indexering en `/en` — zonder Google-index helpt verder schaven weinig. Vermeldingen op lijstjessites en AlternativeTo (iets voor Remco). Eigen pagina voor "pubquiz maken" wacht op Remco (#100).
+
+---
+
+## 2026-12-04
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 3 december).
+
+| | 24 uur | 7 dagen | 3 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 30 | 126 | 19 / 125 |
+| Pageviews | 30 | 126 | 19 / 125 |
+| Bezoekers via Google | 0 | 1 | 0 / 1 |
+| Bezoekers uit NL (24 u) | 0 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 30 · `/en` 24 · `/404` 17 · `/en/voorwaarden` 12 · `/en/privacy` 12 · `/200` 11 · `/voorwaarden` 11 · `/privacy` 9. Laatste 24 uur: `/` 6, `/en/privacy` 6, `/en` 5, `/en/voorwaarden` 4, `/200` 4. Meer bezoekers dan gisteren, maar niemand uit NL en niemand via Google: vooral crawlers. De Google-bezoeker van 29 november is nog de enige.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten): quiznote.app staat nog nergens. "QuizNote"/"QuizNote app": GitHub (BrainyPad, Evavic44), devpost, QuizNotes AI, Quiz Notes-nieuwsbrief, Obsidian-plug-in. "pubquiz app mac": App Store-quizspellen (Ken's Pub Quiz, Millionaire Pub Quiz), SourceForge. "pubquiz maken": id.nl, AhaSlides, Jotform, PMT/Amnesty, Canva. "pubquiz software": GitHub, Pub Quiz GO, Quizado, ZipDo/Gitnux/WifiTalents/Worldmetrics, Kwizzbit, AlternativeTo (QuizWitz). "quiz night software mac": Games Night, Quiz Night (TV), QuizControl, Quizado, Quiz Scribe, MyGameShow.
+
+**PageSpeed Insights:** de API gaf weer 429 (dagquotum van de gedeelde sleutel op). Niets aan het laden veranderd.
+
+**Technische check** (`pnpm generate`): titel, description, canonical, hreflang, Open Graph, één h1 met h2/h3 in volgorde, alt-teksten, `fetchpriority="high"` op het eerste beeld, robots.txt, sitemap en `noindex` op `/200` en `/404` in orde. Wel: in de gestructureerde gegevens stond de app als alleen Nederlands (`inLanguage: "nl-NL"`) op de Nederlandse pagina en alleen Engels op `/en`, terwijl de app sinds 0.2.0 beide talen spreekt; en de WebSite zei `nl-NL` waar hreflang en sitemap `nl` zeggen.
+
+**Verbetering:** `inLanguage: ["nl", "en"]` voor de app (SoftwareApplication) en de site (WebSite), op beide pagina's. Klein; Google ziet nu op beide pagina's dezelfde, kloppende talen van de app.
+
+**Volgende ideeën:** Search Console nagaan voor indexering — al ruim twee weken staat quiznote.app nergens, ook niet op de eigen naam; zonder index helpt schaven weinig (iets voor Remco: URL-inspectie en "Indexering aanvragen" voor `/` en `/en`). Vermeldingen op lijstjessites en AlternativeTo (Remco). Een korte FAQ-sectie (met FAQPage) kan long-tail-zoekopdrachten pakken, maar is een structuurwijziging en wacht op Remco. Eigen pagina voor "pubquiz maken" wacht op Remco (#100).
