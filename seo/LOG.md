@@ -625,3 +625,28 @@ Pagina's (7 dagen, bezoekers): `/` 30 · `/en` 24 · `/404` 17 · `/en/voorwaard
 **Verbetering:** `inLanguage: ["nl", "en"]` voor de app (SoftwareApplication) en de site (WebSite), op beide pagina's. Klein; Google ziet nu op beide pagina's dezelfde, kloppende talen van de app.
 
 **Volgende ideeën:** Search Console nagaan voor indexering — al ruim twee weken staat quiznote.app nergens, ook niet op de eigen naam; zonder index helpt schaven weinig (iets voor Remco: URL-inspectie en "Indexering aanvragen" voor `/` en `/en`). Vermeldingen op lijstjessites en AlternativeTo (Remco). Een korte FAQ-sectie (met FAQPage) kan long-tail-zoekopdrachten pakken, maar is een structuurwijziging en wacht op Remco. Eigen pagina voor "pubquiz maken" wacht op Remco (#100).
+
+---
+
+## 2026-12-05
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 4 december).
+
+| | 24 uur | 7 dagen | 4 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 11 | 112 | 30 / 126 |
+| Pageviews | 11 | 112 | 30 / 126 |
+| Bezoekers via Google | 0 | 1 | 0 / 1 |
+| Bezoekers uit NL (24 u) | 0 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 28 · `/en` 20 · `/404` 13 · `/200` 13 · `/voorwaarden` 11 · `/en/voorwaarden` 10 · `/en/privacy` 10 · `/privacy` 7. Laatste 24 uur: `/` 7, `/200` 2, `/voorwaarden` 2. Nog steeds vooral crawlers; de Google-bezoeker van 29 november is de enige.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten): quiznote.app staat nog nergens. "QuizNote"/"QuizNote app": GitHub (BrainyPad, Evavic44, quicknote), devpost, QuizNotes AI, Quiz Notes-nieuwsbrief, Obsidian-plug-in. "pubquiz app mac": App Store-quizspellen, iPhoneAddict, SourceForge. "pubquiz maken": id.nl, AhaSlides, Wikipedia, Jotform, PMT/Amnesty, Canva. "pubquiz software": GitHub, Pub Quiz GO, Quizado, Pub Quizzy, ZipDo/WifiTalents/Gitnux/Worldmetrics, Kwizzbit, AlternativeTo (QuizWitz). "quiz night software mac": Games Night, Quiz Night (TV), QuizControl, Quizado, Quiz Scribe, MyGameShow.
+
+**PageSpeed Insights:** overgeslagen (geen WebFetch in deze run). Niets aan het laden veranderd.
+
+**Technische check** (`pnpm generate`): titel, description, canonical, hreflang, Open Graph (met og:locale en image:alt), gestructureerde gegevens, één h1 met h2/h3 in volgorde, alt-teksten met width/height, robots.txt, sitemap en `X-Robots-Tag: noindex` op `/200` en `/404` in orde. Wel: `<html lang="nl-NL">` op de Nederlandse pagina's, terwijl hreflang, sitemap en gestructureerde gegevens `nl` zeggen.
+
+**Verbetering:** de Nederlandse pagina's hebben nu `<html lang="nl">` (`app/layouts/default.vue`), gelijk aan de rest. Klein; nu zegt de site overal hetzelfde over zijn taal.
+
+**Volgende ideeën:** de technische kant is af; het knelpunt is indexering. Al ruim twee weken staat quiznote.app nergens, ook niet op de eigen naam: Search Console (URL-inspectie, "Indexering aanvragen" voor `/` en `/en`) en een paar vermeldingen op andere sites (AlternativeTo, lijstjessites) zijn voor Remco. FAQ-sectie en "pubquiz maken"-pagina (#100) wachten op Remco.

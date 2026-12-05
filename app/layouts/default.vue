@@ -12,8 +12,10 @@ const i18nHead = useLocaleHead()
 const ogLocale = (value: string | number) => (value === 'en' ? 'en_GB' : value)
 // i18n zet naast hreflang="nl" ook "nl-NL", met dezelfde URL. Eén Nederlandse verwijzing is genoeg (en geldt ook voor Vlaanderen); gelijk aan sitemap.xml.
 const isDuplicateDutch = (l: object) => 'hreflang' in l && l.hreflang === 'nl-NL'
+// Om dezelfde reden is de taal van de pagina "nl", niet "nl-NL": gelijk aan hreflang, de sitemap en de gestructureerde gegevens.
+const pageLang = (lang?: string) => (lang === 'nl-NL' ? 'nl' : lang)
 useHead(() => ({
-  htmlAttrs: { lang: i18nHead.value.htmlAttrs.lang },
+  htmlAttrs: { lang: pageLang(i18nHead.value.htmlAttrs.lang) },
   link: [
     {
       key: 'heading-font',
