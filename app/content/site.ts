@@ -87,7 +87,7 @@ export const site: Record<Locale, SiteContent> = {
     hero: {
       eyebrow: 'Voor quizmasters met een Mac',
       title: 'Jouw pubquiz, groot in beeld',
-      lead: 'Vragen, muziek en antwoorden met een paar toetsen.',
+      lead: 'Maak je pubquiz en speel hem af met een paar toetsen: vragen, muziek en antwoorden.',
       facts: ['Voor macOS', 'Werkt offline', 'Eén map per quiz'],
       laptop: {
         src: '/screens/muziek.webp',
@@ -249,7 +249,7 @@ export const site: Record<Locale, SiteContent> = {
     hero: {
       eyebrow: 'For quizmasters with a Mac',
       title: 'Your pub quiz, big on screen',
-      lead: 'Questions, music and answers with a few keys.',
+      lead: 'Make your pub quiz and run it with a few keys: questions, music and answers.',
       facts: ['For macOS', 'Works offline', 'One folder per quiz'],
       laptop: {
         src: enShot('muziek'),
