@@ -677,3 +677,28 @@ Pagina's (7 dagen, bezoekers): `/` 31 · `/en` 21 · `/200` 17 · `/404` 11 · `
 **Gevonden:** de app-repo `hendriksenremco/pubquiz` is openbaar maar heeft geen website ingesteld (About → Website leeg), en de release-notes linken niet naar quiznote.app. Een link daar helpt Google de site te vinden (iets voor Remco; de app-repo is voor deze taak alleen lezen).
 
 **Volgende ideeën:** indexering blijft het knelpunt: Search Console (URL-inspectie, "Indexering aanvragen" voor `/` en `/en`), de website-link op de GitHub-repo en vermeldingen op AlternativeTo/lijstjessites (Remco). FAQ-sectie en "pubquiz maken"-pagina (#100) wachten op Remco.
+
+---
+
+## 2026-12-07
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 6 december).
+
+| | 24 uur | 7 dagen | 6 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 23 | 118 | 24 / 118 |
+| Pageviews | 23 | 118 | 24 / 118 |
+| Bezoekers via Google | 0 | 0 | 0 / 1 |
+| Bezoekers uit NL (24 u) | 1 | | 1 |
+
+Pagina's (7 dagen, bezoekers): `/` 36 · `/en` 20 · `/voorwaarden` 13 · `/200` 11 · `/privacy` 11 · `/en/voorwaarden` 10 · `/404` 9 · `/en/privacy` 8. Laatste 24 uur: `/` 10, `/voorwaarden` 4, `/en` 3, `/privacy` 2, `/en/privacy` 2, `/404` 2. De Google-bezoeker van 29 november valt nu buiten de 7 dagen; nog steeds vooral crawlers.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten): quiznote.app staat nog nergens. "QuizNote"/"QuizNote app": GitHub (BrainyPad, Evavic44, quicknote), devpost, QuizNotes AI, Quiz Notes-nieuwsbrief, Obsidian-plug-in. "pubquiz app mac": App Store-quizspellen, iPhoneAddict, pcmacstore, SourceForge. "pubquiz maken": id.nl, AhaSlides, Wikipedia, Jotform, PMT/Amnesty, Canva. "pubquiz software": GitHub, Pub Quiz GO, Quizado, Pub Quizzy, ZipDo/Worldmetrics/WifiTalents/Gitnux, AlternativeTo (QuizWitz), QuizXpress. "quiz night software mac": Games Night, Quiz Night (TV), QuizControl, Quizado, Quiz Scribe, MyGameShow. Extra controle `site:quiznote.app`: geen enkele pagina van de site (de zoekmachine van deze taak is wel een Amerikaanse; Search Console blijft de echte bron).
+
+**PageSpeed Insights:** de API gaf 429 (dagquotum van de gedeelde sleutel op). Niets aan het laden veranderd.
+
+**Technische check** (`pnpm generate`): titel, description, canonical, hreflang (nl, en, x-default), Open Graph, gestructureerde gegevens, één h1 met h2/h3 in volgorde, alt-teksten, robots.txt, sitemap en interne links in orde. Wel: de description van de voorwaarden was erg kort (nl 45 tekens, en 29: "The terms for using QuizNote."), zodat Google er zelf een tekst bij verzint.
+
+**Verbetering:** een description van ruim 100 tekens voor `/voorwaarden` en `/en/voorwaarden`, met wat er al op de pagina staat: de app is gratis, ook als je ermee verdient, en je quizzen en bestanden blijven van jou. Klein, maar het is de derde pagina van de site qua bezoek. De privacyverklaring (en: 52 tekens) is niet aangeraakt: die gaat eerst langs Remco.
+
+**Volgende ideeën:** indexering blijft het knelpunt: Search Console (URL-inspectie, "Indexering aanvragen" voor `/` en `/en`), de website-link op de GitHub-repo en vermeldingen op AlternativeTo/lijstjessites (Remco). FAQ-sectie en "pubquiz maken"-pagina (#100) wachten op Remco. De Engelse voorwaarden staan op `/en/voorwaarden`; `/en/terms` zou netter zijn, maar een andere URL kost een redirect en levert nu weinig op.

@@ -6,7 +6,7 @@ import type { PrivacyContent } from './privacy'
 export const voorwaarden: Record<Locale, PrivacyContent> = {
   nl: {
     title: 'Voorwaarden',
-    description: 'De voorwaarden voor het gebruik van QuizNote.',
+    description: 'De voorwaarden van QuizNote: de app is gratis, ook als je ermee verdient, en je quizzen en bestanden blijven van jou.',
     updated: 'Bijgewerkt op 1 november 2026',
     sections: [
       {
@@ -58,7 +58,7 @@ export const voorwaarden: Record<Locale, PrivacyContent> = {
 
   en: {
     title: 'Terms',
-    description: 'The terms for using QuizNote.',
+    description: 'The terms of QuizNote: the app is free, also when you earn money with it, and your quizzes and files remain yours.',
     updated: 'Updated on 1 November 2026',
     sections: [
       {
