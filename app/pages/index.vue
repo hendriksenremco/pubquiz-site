@@ -71,7 +71,9 @@ useHead(() => {
             },
             {
               '@type': 'SoftwareApplication',
-              '@id': `${site}/#app`,
+              // Eigen @id per taal: de Engelse pagina heeft een eigen url en beschrijving,
+              // en één @id met twee verschillende urls spreekt zichzelf tegen
+              '@id': `${pageUrl}#app`,
               name: 'QuizNote',
               applicationCategory: 'EntertainmentApplication',
               operatingSystem: 'macOS',
