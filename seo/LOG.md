@@ -729,3 +729,28 @@ Pagina's (7 dagen, bezoekers): `/` 37 · `/en` 20 · `/voorwaarden` 12 · `/404`
 **Opmerking:** `pnpm install` lukt niet met pnpm 10 (lockfile v6); deze run gebruikte `npx pnpm@8`.
 
 **Volgende ideeën:** indexering blijft het knelpunt: Search Console (URL-inspectie, "Indexering aanvragen" voor `/` en `/en`), de website-link op de GitHub-repo en vermeldingen op AlternativeTo/lijstjessites (Remco). FAQ-sectie en "pubquiz maken"-pagina (#100) wachten op Remco.
+
+---
+
+## 2026-12-09
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 8 december).
+
+| | 24 uur | 7 dagen | 8 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 28 | 141 | 6 / 118 |
+| Pageviews | 28 | 141 | 6 / 118 |
+| Bezoekers via Google | 0 | 0 | 0 / 0 |
+| Bezoekers uit NL (24 u) | 0 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 41 · `/en` 22 · `/voorwaarden` 16 · `/404` 15 · `/en/voorwaarden` 14 · `/privacy` 12 · `/en/privacy` 11 · `/200` 10. Laatste 24 uur: `/` 7, `/en/voorwaarden` 6, `/en` 4, `/voorwaarden` 4, `/404` 4. De `/404`- en `/200`-bezoeken zijn die pagina's zelf, direct opgevraagd (crawlers); een paar komen via `quiznote-4c3e8.web.app`, het standaarddomein van Firebase. Dat serveert dezelfde site, maar de canonical wijst naar quiznote.app.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten): quiznote.app staat nog nergens. "QuizNote"/"QuizNote app": GitHub (BrainyPad, Evavic44, quicknote), devpost, QuizNotes AI, Quiz Notes-nieuwsbrief, Obsidian-plug-in, QuickNote. "pubquiz app mac": App Store-quizspellen (Ken's Pub Quiz, Millionaire Pub Quiz), iPhoneAddict, pcmacstore, SourceForge. "pubquiz maken": id.nl, AhaSlides, Wikipedia, Jotform, PMT/Amnesty, Canva. "pubquiz software": GitHub, Pub Quiz GO, Quizado, Pub Quizzy, ZipDo/Worldmetrics/WifiTalents/Gitnux, AlternativeTo (QuizWitz), QuizXpress. "quiz night software mac": Games Night, Quiz Night (TV), QuizControl, Quizado, Quiz Scribe, MyGameShow.
+
+**PageSpeed Insights:** niet bereikbaar (het ophalen van de API-URL kreeg geen toestemming). In plaats daarvan Lighthouse 12 lokaal op de gebouwde site (mobiel, gesimuleerd): `/` en `/en` performance 97, toegankelijkheid 100, best practices 100, SEO 100; FCP 1,8 s, LCP 2,3 s, TBT 90 ms, CLS 0. Enige echte punt: `entry.css` blokkeerde het eerste beeld (~150 ms).
+
+**Technische check** (`pnpm generate`): titel, description, canonical, hreflang, `<html lang>`, Open Graph, Twitter-card, gestructureerde gegevens, één h1 met h2/h3 in volgorde, alt-teksten, robots.txt, sitemap en interne links in orde. De live site geeft 200 op `/` en `/en`.
+
+**Verbetering:** de algemene css (letter en kleuren, 3,7 KB) staat nu als `<style>` in de html in plaats van als los bestand (hook `prerender:generate` in `nuxt.config.ts`). Lokaal daarna: performance 98, FCP 1,6 s, LCP 2,2 s, geen render-blocking bestanden meer. Gecontroleerd met Playwright: letter, kleuren en navigatie naar `/privacy` werken, geen fouten in de console.
+
+**Volgende ideeën:** indexering blijft het knelpunt: Search Console (URL-inspectie, "Indexering aanvragen" voor `/` en `/en`), de website-link op de GitHub-repo en vermeldingen op AlternativeTo/lijstjessites (Remco). FAQ-sectie en "pubquiz maken"-pagina (#100) wachten op Remco.

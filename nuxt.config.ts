@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
 // De site wordt statisch gebouwd (`pnpm generate`), zodat hij op elke host kan; die keuze komt later.
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://quiznote.app'
 
@@ -54,6 +57,28 @@ export default defineNuxtConfig({
   },
 
   nitro: {
-    prerender: { routes: ['/', '/en'], crawlLinks: true }
+    prerender: { routes: ['/', '/en'], crawlLinks: true },
+    hooks: {
+      // De algemene css (letter en tokens, een paar KB) staat als <style> in de html in plaats van als
+      // los bestand: dan hoeft de browser er niet op te wachten voor hij iets tekent (sneller eerste beeld).
+      'prerender:generate'(route, nitro) {
+        if (typeof route.contents !== 'string' || !route.fileName?.endsWith('.html')) return
+        route.contents = route.contents.replace(
+          /<link rel="stylesheet" href="(\/_nuxt\/entry\.[\w-]+\.css)"[^>]*>/,
+          (tag, href: string) => {
+            // Tijdens het prerenderen staat het bestand nog bij de client-build, niet al in .output/public.
+            const file = nitro.options.publicAssets
+              .map((asset) => {
+                const base = (asset.baseURL || '/').replace(/\/$/, '') + '/'
+                return href.startsWith(base) ? join(asset.dir, href.slice(base.length)) : ''
+              })
+              .find((path) => path && existsSync(path))
+            if (!file) return tag
+            const css = readFileSync(file, 'utf8').replace(/url\(\.\//g, 'url(/_nuxt/')
+            return `<style>${css}</style>`
+          }
+        )
+      }
+    }
   }
 })
