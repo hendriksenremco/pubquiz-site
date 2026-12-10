@@ -754,3 +754,28 @@ Pagina's (7 dagen, bezoekers): `/` 41 · `/en` 22 · `/voorwaarden` 16 · `/404`
 **Verbetering:** de algemene css (letter en kleuren, 3,7 KB) staat nu als `<style>` in de html in plaats van als los bestand (hook `prerender:generate` in `nuxt.config.ts`). Lokaal daarna: performance 98, FCP 1,6 s, LCP 2,2 s, geen render-blocking bestanden meer. Gecontroleerd met Playwright: letter, kleuren en navigatie naar `/privacy` werken, geen fouten in de console.
 
 **Volgende ideeën:** indexering blijft het knelpunt: Search Console (URL-inspectie, "Indexering aanvragen" voor `/` en `/en`), de website-link op de GitHub-repo en vermeldingen op AlternativeTo/lijstjessites (Remco). FAQ-sectie en "pubquiz maken"-pagina (#100) wachten op Remco.
+
+---
+
+## 2026-12-10
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 9 december).
+
+| | 24 uur | 7 dagen | 9 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 23 | 145 | 28 / 141 |
+| Pageviews | 23 | 145 | 28 / 141 |
+| Bezoekers via Google | 0 | 0 | 0 / 0 |
+| Bezoekers uit NL (24 u) | 0 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 41 · `/en` 24 · `/privacy` 16 · `/en/voorwaarden` 16 · `/200` 14 · `/en/privacy` 13 · `/voorwaarden` 12 · `/404` 9. Laatste 24 uur: `/en` 5, `/` 4, `/privacy` 4, `/en/voorwaarden` 4, `/200` 4, `/en/privacy` 2. Nog steeds vooral crawlers.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten): quiznote.app staat nog nergens; de resultaten zijn gelijk aan 9 december. Extra controle `site:quiznote.app`: geen enkele pagina van de site, alleen andere quiz-apps. De site lijkt dus nog niet geïndexeerd.
+
+**PageSpeed Insights:** niet bereikbaar (het ophalen van de API-URL kreeg geen toestemming). Lighthouse van gisteren (97–98) blijft de laatste meting.
+
+**Technische check** (`pnpm generate`): titel, description, canonical, hreflang, og:url en og:locale, Twitter-card, gestructureerde gegevens, één h1 met h2/h3 in volgorde, alt-teksten met width/height, robots.txt en sitemap in orde. `/200` en `/404` krijgen `X-Robots-Tag: noindex` uit firebase.json. Screenshots samen 1,1 MB, grootste 58 KB. De GitHub-repo van de app is openbaar, maar heeft geen website ingevuld (homepage leeg).
+
+**Verbetering:** de app in de gestructureerde gegevens heeft nu `releaseNotes`, een link naar de release op GitHub van dezelfde versie (`v0.2.0`). Klein; de site is technisch af, het knelpunt is indexering.
+
+**Volgende ideeën:** indexering blijft het knelpunt, en dat kan alleen Remco oplossen: Search Console (URL-inspectie, "Indexering aanvragen" voor `/` en `/en`), quiznote.app als website invullen bij de GitHub-repo `hendriksenremco/pubquiz` (sterkste link die er nu al kan zijn) en vermeldingen op AlternativeTo/lijstjessites. FAQ-sectie en "pubquiz maken"-pagina (#100) wachten op Remco.

@@ -78,6 +78,8 @@ useHead(() => {
               applicationCategory: 'EntertainmentApplication',
               operatingSystem: 'macOS',
               softwareVersion: release.version,
+              // Wat er in deze versie zit: de release op GitHub (openbaar), bij dezelfde versie als hierboven
+              releaseNotes: `https://github.com/hendriksenremco/pubquiz/releases/tag/v${release.version}`,
               description: c.value.meta.description,
               url: pageUrl,
               // De app zelf volgt de taal van de Mac: Nederlands of Engels (sinds 0.2.0)
