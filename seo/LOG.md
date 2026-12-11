@@ -779,3 +779,28 @@ Pagina's (7 dagen, bezoekers): `/` 41 · `/en` 24 · `/privacy` 16 · `/en/voorw
 **Verbetering:** de app in de gestructureerde gegevens heeft nu `releaseNotes`, een link naar de release op GitHub van dezelfde versie (`v0.2.0`). Klein; de site is technisch af, het knelpunt is indexering.
 
 **Volgende ideeën:** indexering blijft het knelpunt, en dat kan alleen Remco oplossen: Search Console (URL-inspectie, "Indexering aanvragen" voor `/` en `/en`), quiznote.app als website invullen bij de GitHub-repo `hendriksenremco/pubquiz` (sterkste link die er nu al kan zijn) en vermeldingen op AlternativeTo/lijstjessites. FAQ-sectie en "pubquiz maken"-pagina (#100) wachten op Remco.
+
+---
+
+## 2026-12-11
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 10 december).
+
+| | 24 uur | 7 dagen | 10 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 15 | 130 | 23 / 145 |
+| Pageviews | 15 | 130 | 23 / 145 |
+| Bezoekers via Google | 0 | 0 | 0 / 0 |
+| Bezoekers uit NL (24 u) | 0 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 42 · `/en` 21 · `/privacy` 16 · `/200` 12 · `/en/voorwaarden` 12 · `/404` 10 · `/voorwaarden` 10 · `/en/privacy` 7. Laatste 24 uur: `/` 7, `/en` 2, `/privacy` 2, `/200` 2, `/404` 2. Nog steeds vooral crawlers.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten, plus `site:quiznote.app`): quiznote.app staat nog nergens; resultaten gelijk aan 10 december. `site:quiznote.app` geeft alleen andere quiz-apps.
+
+**PageSpeed Insights:** niet bereikbaar (het ophalen van de API-URL kreeg geen toestemming). Lighthouse van 9 december (97–98) blijft de laatste meting.
+
+**Technische check** (`pnpm generate`): alle zes pagina's hebben titel, description, canonical, hreflang (3), Open Graph en één h1; gestructureerde gegevens, alt-teksten, robots.txt en sitemap in orde. Wel: `404.html` was een lege SPA-schil zonder `lang`, titel en noindex; tekst en titel kwamen pas na JavaScript.
+
+**Verbetering:** `404.html` krijgt bij het bouwen `lang="nl"`, de titel "Deze pagina bestaat niet · QuizNote" en `<meta name="robots" content="noindex">` (hook `prerender:generate` in `nuxt.config.ts`). Gecontroleerd met Playwright: titel, h1 en taal kloppen na het laden, geen fouten in de console; de voorpagina is ongewijzigd.
+
+**Volgende ideeën:** ongewijzigd. Indexering is het knelpunt en ligt bij Remco: Search Console (URL-inspectie, "Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites. FAQ-sectie en #100 wachten op Remco.

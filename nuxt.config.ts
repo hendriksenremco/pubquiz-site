@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { site } from './app/content/site'
 
 // De site wordt statisch gebouwd (`pnpm generate`), zodat hij op elke host kan; die keuze komt later.
 const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || 'https://quiznote.app'
@@ -63,6 +64,17 @@ export default defineNuxtConfig({
       // los bestand: dan hoeft de browser er niet op te wachten voor hij iets tekent (sneller eerste beeld).
       'prerender:generate'(route, nitro) {
         if (typeof route.contents !== 'string' || !route.fileName?.endsWith('.html')) return
+        // 404.html is een lege SPA-schil die Nuxt pas in de browser vult. Geef hem vooraf een taal,
+        // een titel en noindex, zodat crawlers en trage telefoons meteen een echte foutpagina zien.
+        if (route.route === '/404.html') {
+          const title = `${site.nl.notFound.title} · QuizNote`
+          route.contents = route.contents
+            .replace(/<html>/, '<html lang="nl">')
+            .replace(
+              /<meta charset="utf-8">/,
+              `$&<title>${title}</title><meta name="robots" content="noindex">`
+            )
+        }
         route.contents = route.contents.replace(
           /<link rel="stylesheet" href="(\/_nuxt\/entry\.[\w-]+\.css)"[^>]*>/,
           (tag, href: string) => {
