@@ -804,3 +804,28 @@ Pagina's (7 dagen, bezoekers): `/` 42 · `/en` 21 · `/privacy` 16 · `/200` 12 
 **Verbetering:** `404.html` krijgt bij het bouwen `lang="nl"`, de titel "Deze pagina bestaat niet · QuizNote" en `<meta name="robots" content="noindex">` (hook `prerender:generate` in `nuxt.config.ts`). Gecontroleerd met Playwright: titel, h1 en taal kloppen na het laden, geen fouten in de console; de voorpagina is ongewijzigd.
 
 **Volgende ideeën:** ongewijzigd. Indexering is het knelpunt en ligt bij Remco: Search Console (URL-inspectie, "Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites. FAQ-sectie en #100 wachten op Remco.
+
+---
+
+## 2026-12-12
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 11 december).
+
+| | 24 uur | 7 dagen | 11 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 12 | 131 | 15 / 130 |
+| Pageviews | 12 | 131 | 15 / 130 |
+| Bezoekers via Google | 0 | 0 | 0 / 0 |
+| Bezoekers uit NL (24 u) | 0 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 39 · `/en` 21 · `/privacy` 16 · `/voorwaarden` 14 · `/200` 12 · `/en/voorwaarden` 12 · `/404` 10 · `/en/privacy` 7. Laatste 24 uur: `/voorwaarden` 6, `/` 4, `/200` 2. Nog steeds vooral crawlers.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten, plus `site:quiznote.app`): quiznote.app staat nog nergens; resultaten gelijk aan 11 december. `site:quiznote.app` geeft alleen andere quiz-apps.
+
+**PageSpeed Insights:** niet geprobeerd via de API (eerdere nachten geen toestemming). Lighthouse van 9 december (97–98) blijft de laatste meting.
+
+**Technische check** (`pnpm generate`): alle pagina's hebben titel, description, canonical, hreflang, Open Graph, Twitter-card en één h1; gestructureerde gegevens, alt-teksten met width/height, robots.txt en sitemap in orde. Screenshots samen 1,1 MB. Wel: `200.html` (12 bezoeken deze week, vooral crawlers) was nog een lege SPA-schil zonder `lang`, titel en noindex in de html; alleen de header gaf noindex.
+
+**Verbetering:** `200.html` krijgt bij het bouwen dezelfde behandeling als `404.html`: `lang="nl"`, de titel "Deze pagina bestaat niet · QuizNote" en `<meta name="robots" content="noindex">`. Gecontroleerd met Playwright: titel, h1 en taal kloppen, geen fouten in de console; `/` en `/en` ongewijzigd.
+
+**Volgende ideeën:** ongewijzigd. Technisch is de site af; indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites. FAQ-sectie (#100) en contact (#55) wachten op Remco; de privacyverklaring (#56) ook.

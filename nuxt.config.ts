@@ -64,9 +64,9 @@ export default defineNuxtConfig({
       // los bestand: dan hoeft de browser er niet op te wachten voor hij iets tekent (sneller eerste beeld).
       'prerender:generate'(route, nitro) {
         if (typeof route.contents !== 'string' || !route.fileName?.endsWith('.html')) return
-        // 404.html is een lege SPA-schil die Nuxt pas in de browser vult. Geef hem vooraf een taal,
-        // een titel en noindex, zodat crawlers en trage telefoons meteen een echte foutpagina zien.
-        if (route.route === '/404.html') {
+        // 404.html en 200.html zijn lege SPA-schillen die Nuxt pas in de browser vult. Geef ze vooraf een
+        // taal, een titel en noindex, zodat crawlers en trage telefoons meteen een echte foutpagina zien.
+        if (route.route === '/404.html' || route.route === '/200.html') {
           const title = `${site.nl.notFound.title} · QuizNote`
           route.contents = route.contents
             .replace(/<html>/, '<html lang="nl">')
