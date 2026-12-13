@@ -829,3 +829,28 @@ Pagina's (7 dagen, bezoekers): `/` 39 · `/en` 21 · `/privacy` 16 · `/voorwaar
 **Verbetering:** `200.html` krijgt bij het bouwen dezelfde behandeling als `404.html`: `lang="nl"`, de titel "Deze pagina bestaat niet · QuizNote" en `<meta name="robots" content="noindex">`. Gecontroleerd met Playwright: titel, h1 en taal kloppen, geen fouten in de console; `/` en `/en` ongewijzigd.
 
 **Volgende ideeën:** ongewijzigd. Technisch is de site af; indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites. FAQ-sectie (#100) en contact (#55) wachten op Remco; de privacyverklaring (#56) ook.
+
+---
+
+## 2026-12-13
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 12 december).
+
+| | 24 uur | 7 dagen | 12 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 4 | 111 | 12 / 131 |
+| Pageviews | 4 | 111 | 12 / 131 |
+| Bezoekers via Google | 0 | 0 | 0 / 0 |
+| Bezoekers uit NL (24 u) | 0 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 37 · `/en` 15 · `/voorwaarden` 14 · `/privacy` 10 · `/en/voorwaarden` 10 · `/404` 10 · `/200` 8 · `/en/privacy` 7. Laatste 24 uur: alleen `/` (4). Nog steeds vooral crawlers.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten, plus `site:quiznote.app`): quiznote.app staat nog nergens; resultaten gelijk aan 12 december. `site:quiznote.app` geeft alleen andere quiz-apps: de site is nog niet geïndexeerd.
+
+**PageSpeed Insights:** niet geprobeerd via de API (eerdere nachten geen toestemming). Lighthouse van 9 december (97–98) blijft de laatste meting. De live site antwoordt (`/en` HTTP 200).
+
+**Technische check** (`pnpm generate`): alle zes pagina's hebben titel, description, canonical, hreflang, Open Graph (deelafbeelding 1200×630), Twitter-card, `lang` en één h1; geen afbeeldingen zonder alt; robots.txt en sitemap (6 URL's) in orde; screenshots samen 1,1 MB. Lokaal bouwen met pnpm 10 faalt op de lockfile (v6); met pnpm 8, zoals de CI, gaat het goed.
+
+**Verbetering:** de gestructureerde gegevens van `/` en `/en` hebben nu een `WebPage` per taal, die de losse delen aan elkaar knoopt: `isPartOf` de site, `about`/`mainEntity` de app, met taal en hoofdafbeelding (het screenshot uit de opening).
+
+**Volgende ideeën:** ongewijzigd. Indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites. Issue #56 (privacyverklaring) lijkt af: de meting in de app staat al in de live verklaring.

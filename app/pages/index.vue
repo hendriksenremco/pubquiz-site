@@ -55,6 +55,24 @@ useHead(() => {
               publisher: { '@id': `${site}/#organization` }
             },
             {
+              // Deze pagina zelf, in haar eigen taal: hoort bij de site en gaat over de app,
+              // zodat Google de losse onderdelen hieronder als één geheel leest
+              '@type': 'WebPage',
+              '@id': `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: c.value.meta.title,
+              description: c.value.meta.description,
+              inLanguage: locale.value === 'en' ? 'en' : 'nl',
+              isPartOf: { '@id': `${site}/#website` },
+              about: { '@id': `${pageUrl}#app` },
+              mainEntity: { '@id': `${pageUrl}#app` },
+              primaryImageOfPage: {
+                '@type': 'ImageObject',
+                url: `${site}${c.value.hero.laptop.src}`,
+                caption: c.value.hero.laptop.alt
+              }
+            },
+            {
               // Het merk QuizNote, met logo en de broncode op GitHub, zodat Google de naam aan deze site koppelt
               '@type': 'Organization',
               '@id': `${site}/#organization`,
