@@ -72,7 +72,7 @@ export const site: Record<Locale, SiteContent> = {
     meta: {
       title: 'QuizNote · pubquiz maken en presenteren op je Mac',
       description:
-        'Maak je pubquiz met QuizNote en speel hem af vanaf één Mac: vragen, muziek en antwoorden groot in beeld.'
+        'Maak je pubquiz met QuizNote en speel hem af vanaf één Mac: vragen, muziekrondes en antwoorden op de beamer, en antwoordformulieren om te printen. Gratis.'
     },
     skip: 'Naar de inhoud',
     nav: {
@@ -234,7 +234,7 @@ export const site: Record<Locale, SiteContent> = {
     meta: {
       title: 'QuizNote · make and run your pub quiz on a Mac',
       description:
-        'Make your pub quiz with QuizNote and run it from one Mac: questions, music and answers big on screen.'
+        'Make your pub quiz with QuizNote and run it from one Mac: questions, music rounds and answers on the projector, plus answer sheets to print. Free.'
     },
     skip: 'Skip to content',
     nav: {

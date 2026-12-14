@@ -854,3 +854,28 @@ Pagina's (7 dagen, bezoekers): `/` 37 · `/en` 15 · `/voorwaarden` 14 · `/priv
 **Verbetering:** de gestructureerde gegevens van `/` en `/en` hebben nu een `WebPage` per taal, die de losse delen aan elkaar knoopt: `isPartOf` de site, `about`/`mainEntity` de app, met taal en hoofdafbeelding (het screenshot uit de opening).
 
 **Volgende ideeën:** ongewijzigd. Indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites. Issue #56 (privacyverklaring) lijkt af: de meting in de app staat al in de live verklaring.
+
+---
+
+## 2026-12-14
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 13 december).
+
+| | 24 uur | 7 dagen | 13 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 32 | 120 | 4 / 111 |
+| Pageviews | 32 | 120 | 4 / 111 |
+| Bezoekers via Google | 0 | 0 | 0 / 0 |
+| Bezoekers uit NL (24 u) | 0 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 32 · `/en` 22 · `/en/voorwaarden` 17 · `/404` 12 · `/privacy` 10 · `/voorwaarden` 10 · `/en/privacy` 9 · `/200` 8. Laatste 24 uur: `/en` 10, `/en/voorwaarden` 7, `/` 5, `/404` 4, `/en/privacy` 4. Geen bezoek uit Nederland en geen verwijzing van Google: nog steeds vooral crawlers.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten, plus `site:quiznote.app`): quiznote.app staat nog nergens; resultaten gelijk aan 13 december. `site:quiznote.app` geeft alleen andere quiz-apps: de site is nog niet geïndexeerd.
+
+**PageSpeed Insights:** niet geprobeerd via de API (eerdere nachten geen toestemming). Lighthouse van 9 december (97–98) blijft de laatste meting.
+
+**Technische check** (`pnpm generate`, met pnpm 8): alle zes pagina's hebben titel, description, canonical, hreflang, `lang` en één h1; gestructureerde gegevens op `/` en `/en`; geen afbeeldingen zonder alt; robots.txt en sitemap (6 URL's) in orde; screenshots 1,1 MB, JS 732 KB. Wel: de meta description van `/` en `/en` was maar ~100 tekens, terwijl Google tot ~155 toont; woorden als "muziekronde", "beamer" en "antwoordformulier" (waarop mensen zoeken) ontbraken.
+
+**Verbetering:** de description van `/` en `/en` is langer (154 en 146 tekens) en noemt muziekrondes, de beamer, antwoordformulieren om te printen en "Gratis" — allemaal al op de pagina. Gaat ook mee in Open Graph en de gestructureerde gegevens.
+
+**Volgende ideeën:** de privacypagina's hebben een korte description (52–67 tekens), maar die staat in `privacy.ts` en gaat eerst langs Remco. Indexering blijft het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites.
