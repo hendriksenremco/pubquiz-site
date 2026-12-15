@@ -879,3 +879,28 @@ Pagina's (7 dagen, bezoekers): `/` 32 · `/en` 22 · `/en/voorwaarden` 17 · `/4
 **Verbetering:** de description van `/` en `/en` is langer (154 en 146 tekens) en noemt muziekrondes, de beamer, antwoordformulieren om te printen en "Gratis" — allemaal al op de pagina. Gaat ook mee in Open Graph en de gestructureerde gegevens.
 
 **Volgende ideeën:** de privacypagina's hebben een korte description (52–67 tekens), maar die staat in `privacy.ts` en gaat eerst langs Remco. Indexering blijft het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites.
+
+---
+
+## 2026-12-15
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 14 december).
+
+| | 24 uur | 7 dagen | 14 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 25 | 139 | 32 / 120 |
+| Pageviews | 25 | 139 | 32 / 120 |
+| Bezoekers via Google | 0 | 0 | 0 / 0 |
+| Bezoekers uit NL (24 u) | 0 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 37 · `/en` 27 · `/en/voorwaarden` 17 · `/404` 14 · `/privacy` 13 · `/en/privacy` 11 · `/200` 10 · `/voorwaarden` 10. Laatste 24 uur: `/` 6, `/en` 6, `/404` 4, `/en/privacy` 4, `/privacy` 3, `/200` 2. Geen bezoek uit Nederland en geen verwijzing van Google: nog steeds vooral crawlers.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten, plus `site:quiznote.app`): quiznote.app staat nog nergens; resultaten gelijk aan 14 december. `site:quiznote.app` geeft alleen andere quiz-apps: de site is nog niet geïndexeerd.
+
+**PageSpeed Insights:** geprobeerd via de API; de aanvraag werd geweigerd (geen toestemming voor de URL binnen de tijd). Lighthouse van 9 december (97–98) blijft de laatste meting.
+
+**Technische check** (`pnpm generate`, met pnpm 8): alle zes pagina's hebben titel, description, canonical, hreflang, og:url, og:locale, `lang` en één h1; geen afbeeldingen zonder alt; robots.txt en sitemap (6 URL's) in orde; screenshots 0,5 MB, JS 732 KB. Wel: de `featureList` in de gestructureerde gegevens bevatte zinnen die sinds "Less text" niet meer op de pagina staan ("Fragmenten op de toetsen 1 tot en met 9…"). Google wil geen gestructureerde gegevens die de bezoeker niet ziet.
+
+**Verbetering:** `featureList` gebruikt alleen nog woorden die op de pagina staan: de rondes (Vragen, Muziek, Plaatjes, Antwoorden), "Laat je AI de quiz maken" en de drie formulieren (in de alt-tekst van Afdrukken). Ook in het Engels.
+
+**Volgende ideeën:** ongewijzigd. Technisch is de site af; indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites. De site is erg kort (~165 woorden); meer tekst zou helpen bij Google, maar Remco wil het bondig (#54, eerst vragen).

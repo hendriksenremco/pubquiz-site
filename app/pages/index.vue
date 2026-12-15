@@ -109,11 +109,12 @@ useHead(() => {
                 url: `${site}${shot.src}`,
                 caption: shot.alt
               })),
-              // Wat de app kan, uit dezelfde teksten als op de pagina: de rondes, de AI en de formulieren
+              // Wat de app kan, alleen met woorden die ook op de pagina staan (Google: geen gestructureerde gegevens
+              // die de bezoeker niet ziet): de rondes, de AI en de formulieren (die staan in de alt-tekst van Afdrukken)
               featureList: [
-                ...c.value.rounds.items.map((item) => `${item.title}: ${item.text}`),
+                ...c.value.rounds.items.map((item) => item.title),
                 c.value.ai.title,
-                ...c.value.print.items.map((item) => `${item.title}: ${item.text}`)
+                ...c.value.print.items.map((item) => item.title)
               ],
               // Gratis, zoals bij de download staat; Google vraagt om offers bij software
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
