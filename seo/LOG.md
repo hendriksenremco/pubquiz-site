@@ -904,3 +904,28 @@ Pagina's (7 dagen, bezoekers): `/` 37 · `/en` 27 · `/en/voorwaarden` 17 · `/4
 **Verbetering:** `featureList` gebruikt alleen nog woorden die op de pagina staan: de rondes (Vragen, Muziek, Plaatjes, Antwoorden), "Laat je AI de quiz maken" en de drie formulieren (in de alt-tekst van Afdrukken). Ook in het Engels.
 
 **Volgende ideeën:** ongewijzigd. Technisch is de site af; indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites. De site is erg kort (~165 woorden); meer tekst zou helpen bij Google, maar Remco wil het bondig (#54, eerst vragen).
+
+---
+
+## 2026-12-16
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 15 december).
+
+| | 24 uur | 7 dagen | 15 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 31 | 142 | 25 / 139 |
+| Pageviews | 31 | 142 | 25 / 139 |
+| Bezoekers via Google | 0 | 0 | 0 / 0 |
+| Bezoekers uit NL (24 u) | 0 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 40 · `/en` 27 · `/privacy` 16 · `/en/voorwaarden` 13 · `/404` 12 · `/200` 12 · `/voorwaarden` 12 · `/en/privacy` 10. Laatste 24 uur: `/` 10, `/voorwaarden` 6, `/privacy` 5, `/en` 4. Geen bezoek uit Nederland en geen verwijzing van Google: nog steeds vooral crawlers.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten, plus `site:quiznote.app`): quiznote.app staat nog nergens; resultaten gelijk aan 15 december. `site:quiznote.app` geeft alleen andere quiz-apps.
+
+**PageSpeed Insights:** geprobeerd via de API; weer geweigerd (geen toestemming voor de URL binnen de tijd). Lighthouse van 9 december (97–98) blijft de laatste meting.
+
+**Technische check** (`pnpm generate`, met pnpm 8): alle zes pagina's hebben titel, description, canonical, hreflang, Open Graph met alt, Twitter-card, `lang` en één h1; geen afbeeldingen zonder alt; robots.txt en sitemap (6 URL's, met hreflang) in orde; screenshots 1,1 MB, JS 732 KB. Wel: de privacy- en voorwaardenpagina's hadden geen gestructureerde gegevens, alleen `/` en `/en`.
+
+**Verbetering:** `LegalPage` geeft `/privacy`, `/voorwaarden` en hun Engelse versies een `WebPage` (die hoort bij de site, `#website`) en een `BreadcrumbList` (QuizNote › Voorwaarden), zodat Google een kruimelpad kan tonen in plaats van de kale URL. De tekst van de privacyverklaring is niet veranderd.
+
+**Volgende ideeën:** ongewijzigd. Indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites.

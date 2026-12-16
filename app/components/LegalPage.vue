@@ -8,7 +8,9 @@ const { locale } = useI18n()
 
 // Ook hier Open Graph, zodat een gedeelde link een titel en de deelafbeelding krijgt.
 // Beschrijving van de deelafbeelding (het logo), voor schermlezers in sociale media.
-const ogImageAlt = computed(() => (locale.value === 'en' ? 'The QuizNote logo' : 'Het logo van QuizNote'))
+const ogImageAlt = computed(() =>
+  locale.value === 'en' ? 'The QuizNote logo' : 'Het logo van QuizNote'
+)
 
 useSeoMeta({
   title: () => `${props.content.title} · QuizNote`,
@@ -24,6 +26,50 @@ useSeoMeta({
   ogImageAlt: () => ogImageAlt.value,
   twitterCard: 'summary_large_image',
   twitterImageAlt: () => ogImageAlt.value
+})
+
+// Gestructureerde gegevens: deze pagina hoort bij de site (dezelfde @id als op de voorpagina),
+// met een kruimelpad (QuizNote › Voorwaarden) dat Google in de zoekresultaten kan tonen.
+const route = useRoute()
+useHead(() => {
+  const site = config.public.siteUrl
+  const en = locale.value === 'en'
+  const pageUrl = `${site}${route.path.replace(/\/$/, '')}`
+  return {
+    script: [
+      {
+        type: 'application/ld+json',
+        innerHTML: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'WebPage',
+              '@id': `${pageUrl}#webpage`,
+              url: pageUrl,
+              name: `${props.content.title} · QuizNote`,
+              description: props.content.description,
+              inLanguage: en ? 'en' : 'nl',
+              isPartOf: { '@id': `${site}/#website` },
+              breadcrumb: { '@id': `${pageUrl}#breadcrumb` }
+            },
+            {
+              '@type': 'BreadcrumbList',
+              '@id': `${pageUrl}#breadcrumb`,
+              itemListElement: [
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'QuizNote',
+                  item: en ? `${site}/en` : `${site}/`
+                },
+                { '@type': 'ListItem', position: 2, name: props.content.title, item: pageUrl }
+              ]
+            }
+          ]
+        })
+      }
+    ]
+  }
 })
 </script>
 
