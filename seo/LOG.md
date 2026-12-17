@@ -929,3 +929,28 @@ Pagina's (7 dagen, bezoekers): `/` 40 · `/en` 27 · `/privacy` 16 · `/en/voorw
 **Verbetering:** `LegalPage` geeft `/privacy`, `/voorwaarden` en hun Engelse versies een `WebPage` (die hoort bij de site, `#website`) en een `BreadcrumbList` (QuizNote › Voorwaarden), zodat Google een kruimelpad kan tonen in plaats van de kale URL. De tekst van de privacyverklaring is niet veranderd.
 
 **Volgende ideeën:** ongewijzigd. Indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites.
+
+---
+
+## 2026-12-17
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 16 december).
+
+| | 24 uur | 7 dagen | 16 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 12 | 131 | 31 / 142 |
+| Pageviews | 12 | 131 | 31 / 142 |
+| Bezoekers via Google | 0 | 0 | 0 / 0 |
+| Bezoekers uit NL (24 u) | 0 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 40 · `/en` 22 · `/voorwaarden` 16 · `/404` 12 · `/200` 12 · `/privacy` 12 · `/en/voorwaarden` 9 · `/en/privacy` 8. Laatste 24 uur: `/` 4, `/voorwaarden` 4, `/200` 4. Geen bezoek uit Nederland en geen verwijzing van Google: nog steeds vooral crawlers.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten, plus `site:quiznote.app`): quiznote.app staat nog nergens; resultaten gelijk aan 16 december. `site:quiznote.app` geeft alleen andere quiz-apps.
+
+**PageSpeed Insights:** geprobeerd via de API; weer geweigerd (geen toestemming voor de URL binnen de tijd). Lighthouse van 9 december (97–98) blijft de laatste meting.
+
+**Technische check** (`pnpm generate`, met pnpm 8): alle zes pagina's hebben titel, description, canonical, hreflang, Open Graph (alt in de taal van de pagina), Twitter-card, `lang`, één h1 en gestructureerde gegevens; 404 en 200 hebben `noindex`; geen kapotte interne links; geen afbeeldingen zonder alt of zonder breedte/hoogte; hoofdbeeld met `fetchpriority="high"`, koppenletter met preload; robots.txt en sitemap (6 URL's) in orde; screenshots 1,1 MB, JS 736 KB. Geen fouten gevonden.
+
+**Verbetering:** geen. Technisch is er niets meer dat merkbaar helpt, en er is geen open site-issue dat Claude zonder vragen mag oppakken (#100 en #55 wachten op een antwoord van Remco, #54 eerst vragen, #56 wacht tot de app meet en op de privacyverklaring).
+
+**Volgende ideeën:** ongewijzigd. Indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites. Meer tekst op de site (~175 woorden) zou helpen, maar dat is #54 (eerst vragen).
