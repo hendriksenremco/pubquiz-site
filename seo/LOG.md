@@ -954,3 +954,30 @@ Pagina's (7 dagen, bezoekers): `/` 40 · `/en` 22 · `/voorwaarden` 16 · `/404`
 **Verbetering:** geen. Technisch is er niets meer dat merkbaar helpt, en er is geen open site-issue dat Claude zonder vragen mag oppakken (#100 en #55 wachten op een antwoord van Remco, #54 eerst vragen, #56 wacht tot de app meet en op de privacyverklaring).
 
 **Volgende ideeën:** ongewijzigd. Indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites. Meer tekst op de site (~175 woorden) zou helpen, maar dat is #54 (eerst vragen).
+
+---
+
+## 2026-12-18
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 17 december).
+
+| | 24 uur | 7 dagen | 17 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 0 | 116 | 12 / 131 |
+| Pageviews | 0 | 116 | 12 / 131 |
+| Bezoekers via Google | 0 | 0 | 0 / 0 |
+| Bezoekers uit NL (24 u) | 0 | | 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 33 · `/en` 20 · `/voorwaarden` 16 · `/404` 10 · `/200` 10 · `/privacy` 10 · `/en/voorwaarden` 9 · `/en/privacy` 8. Laatste 24 uur: niets. Het laatste event in het hele project is van 16 december 02:25 UTC.
+
+**Waarom nul:** geen storing. Per uur bekeken komen bijna alle pageviews van de afgelopen dagen binnen tussen 02:00 en 03:00 UTC, uit de VS en met Windows: vlak na de deploy van de nachtelijke taak. Dat is een crawler die de pagina's met JavaScript ophaalt na de IndexNow-melding van de deploy (waarschijnlijk Bing). Op 17 december was er geen deploy, dus ook geen bezoek. De sleutel staat nog in de live site, posthog-js laadt, er is geen quotum bereikt (592 van 1 miljoen events). Conclusie: echte bezoekers zijn er vrijwel niet; de cijfers van eerdere nachten waren vooral deze crawler. Vergelijk voortaan met dat in gedachten.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten, plus `site:quiznote.app`): quiznote.app staat nog nergens; resultaten gelijk aan 17 december. `site:quiznote.app` geeft alleen andere quiz-apps.
+
+**PageSpeed Insights:** geprobeerd via de API; weer geweigerd (geen toestemming voor de URL binnen de tijd). Lighthouse van 9 december (97–98) blijft de laatste meting.
+
+**Technische check** (`pnpm generate`, met pnpm 8; pnpm 10 weigert de lockfile v6): alle zes pagina's hebben titel, description, canonical, hreflang, één h1 en gestructureerde gegevens; geen afbeeldingen zonder alt; robots.txt en sitemap (6 URL's) in orde; screenshots 1,1 MB, JS 736 KB. Geen fouten gevonden.
+
+**Verbetering:** geen. Technisch helpt niets meer merkbaar, en de open site-issues wachten op Remco (#100 met PR pubquiz-site#1 en #55: vraag; #54: eerst vragen; #56: privacyverklaring).
+
+**Volgende ideeën:** ongewijzigd. Indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites. De bibliotheek met rondes (#100, PR #1) zou de site meer vindbare pagina's geven.
