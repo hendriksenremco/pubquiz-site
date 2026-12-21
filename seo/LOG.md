@@ -1029,3 +1029,27 @@ Pagina's (7 dagen, bezoekers): `/` 29 · `/en` 20 · `/404` 10 · `/privacy` 10 
 **Verbetering:** geen. Geen release sinds 0.2.0 (`textsFor` = `version`), technisch niets dat merkbaar helpt, en de open site-issues wachten op Remco (#100 en #55: vraag; #54: eerst vragen; #56: privacyverklaring).
 
 **Volgende ideeën:** ongewijzigd. Indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites (bijvoorbeeld de lijstjes met pubquizsoftware die voor "pubquiz software" bovenaan staan).
+
+---
+
+## 2026-12-21
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 20 december).
+
+| | 24 uur | 7 dagen | 20 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 1 | 73 | 3 / 104 |
+| Pageviews | 1 | 73 | 3 / 104 |
+| Bezoekers via Google | 0 | 0 | 0 / 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 25 · `/en` 10 · `/voorwaarden` 10 · `/200` 8 · `/privacy` 8 · `/404` 6 · `/en/privacy` 4 · `/en/voorwaarden` 2. Laatste 24 uur: alleen `/` (1). Laatste pageview: 20 december 09:57 UTC. De daling over 7 dagen past bij minder deploys: de laatste was op 16 december, en vooral de crawler na een deploy telde mee.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten): quiznote.app staat nog nergens (andere QuizNote/QuizNotes-projecten, App Store-quizspellen, lijstjes met pubquizsoftware, artikelen over een pubquiz maken in PowerPoint).
+
+**PageSpeed Insights:** geprobeerd via de API voor `/` en `/en`; weer geweigerd (toestemming niet op tijd beantwoord). Lighthouse van 9 december (97–98) blijft de laatste meting.
+
+**Technische check** (`pnpm typecheck` en `pnpm generate`, met pnpm 8): alle zes pagina's hebben titel, description, canonical, hreflang, Open Graph, één h1 en geldige gestructureerde gegevens; geen afbeeldingen zonder alt of afmetingen; geen kapotte interne links; 404 en 200 hebben `noindex`; robots.txt en sitemap (6 URL's) in orde; screenshots 1,1 MB, JS 736 KB. Geen fouten gevonden.
+
+**Verbetering:** geen. Geen release sinds 0.2.0 (`textsFor` = `version`), technisch niets dat merkbaar helpt, en de open site-issues wachten op Remco (#100 en #55: vraag; #54: eerst vragen; #56: privacyverklaring).
+
+**Volgende ideeën:** ongewijzigd. Indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz` (nu leeg), vermeldingen op AlternativeTo/lijstjessites. De bibliotheek met rondes (#100, PR pubquiz-site#1) geeft de site meer vindbare pagina's.
