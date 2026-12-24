@@ -1101,3 +1101,27 @@ Pagina's (7 dagen, bezoekers): `/` 11 · `/200` 4 · `/voorwaarden` 4 · `/priva
 **Verbetering:** geen. Geen release sinds 0.2.0 (`textsFor` = `version`), technisch niets dat merkbaar helpt, en de open site-issues wachten op Remco (#100 en #55: vraag; #54: eerst vragen; #56: privacyverklaring).
 
 **Volgende ideeën:** ongewijzigd. Indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites.
+
+---
+
+## 2026-12-24
+
+**PostHog** (project 328999, SQL op `$pageview` voor host quiznote, zoals op 23 december).
+
+| | 24 uur | 7 dagen | 23 dec (24 u / 7 d) |
+|---|---|---|---|
+| Bezoekers | 1 | 10 | 2 / 21 |
+| Pageviews | 1 | 10 | 2 / 21 |
+| Bezoekers via Google | 0 | 0 | 0 / 0 |
+
+Pagina's (7 dagen, bezoekers): `/` 8 · `/privacy` 1 · `/sitemap-index.xml` 1. Laatste 24 uur: `/` 1. Laatste pageview: 24 december 01:41 UTC. `/en` had deze week weer geen bezoek. Nog steeds alleen crawlers, en minder.
+
+**Zoekresultaten** (zelfde 6 zoekopdrachten): quiznote.app staat nog nergens (andere QuizNote/QuizNotes-projecten, App Store-quizspellen, lijstjes met pubquizsoftware, artikelen over een pubquiz maken in PowerPoint).
+
+**PageSpeed Insights:** geprobeerd via de API voor `/`; weer geweigerd (toestemming niet op tijd beantwoord). Lighthouse van 9 december (97–98) blijft de laatste meting.
+
+**Technische check** (`pnpm typecheck` en `pnpm generate`, pnpm 10): alle zes pagina's hebben titel, description, canonical, hreflang, één h1 en gestructureerde gegevens; geen afbeeldingen zonder alt; robots.txt en sitemap (6 URL's) in orde; screenshots 1,1 MB, JS 776 KB. Geen fouten gevonden.
+
+**Verbetering:** geen. Geen release sinds 0.2.0 (`textsFor` = `version`), technisch niets dat merkbaar helpt, en de open site-issues wachten op Remco (#100 en #55: vraag; #54: eerst vragen; #56: privacyverklaring).
+
+**Volgende ideeën:** ongewijzigd. Indexering is het knelpunt en ligt bij Remco: Search Console ("Indexering aanvragen" voor `/` en `/en`), quiznote.app als website bij de GitHub-repo `hendriksenremco/pubquiz`, vermeldingen op AlternativeTo/lijstjessites.
